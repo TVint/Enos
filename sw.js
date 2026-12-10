@@ -5,30 +5,30 @@
    - Cache-First (con aggiornamento in background) per asset statici (CSS, JS, SVG, IMG)
    ========================================================================= */
 
-const CACHE_VERSION = 'enos-pwa-v1.0.0';
+const CACHE_VERSION = 'enos-pwa-v1.0.1';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 
 const PRECACHE_ASSETS = [
-    '/',
-    '/index.html',
-    '/cte.html',
-    '/preventivo.html',
-    '/offline.html',
-    '/manifest.json',
-    '/components/header.html',
-    '/components/footer.html',
-    '/css/style.css',
-    '/css/hero-animations.css',
-    '/css/cte.css',
-    '/css/preventivo.css',
-    '/js/main.js',
-    '/js/hero-engine.js',
-    '/js/preventivo.js',
-    '/img/logo_enos_white.svg',
-    '/img/logo_enos.svg',
-    '/img/icon-192.png',
-    '/img/icon-512.png'
+    './',
+    './index.html',
+    './cte.html',
+    './preventivo.html',
+    './offline.html',
+    './manifest.json',
+    './components/header.html',
+    './components/footer.html',
+    './css/style.css',
+    './css/hero-animations.css',
+    './css/cte.css',
+    './css/preventivo.css',
+    './js/main.js',
+    './js/hero-engine.js',
+    './js/preventivo.js',
+    './img/logo_enos_white.svg',
+    './img/logo_enos.svg',
+    './img/icon-192.png',
+    './img/icon-512.png'
 ];
 
 // 1. INSTALLAZIONE: precache dell'app shell
@@ -110,7 +110,7 @@ self.addEventListener('fetch', (event) => {
                     const cached = (await caches.match(request)) || (await caches.match(cleanUrl));
                     if (cached) return cached;
                     if (request.mode === 'navigate') {
-                        return caches.match('/offline.html');
+                        return caches.match('./offline.html');
                     }
                     return new Response('', { status: 503, statusText: 'Offline' });
                 })
