@@ -4997,3 +4997,188 @@ body:has(a:hover, button:hover, .btn-cta:hover, .faq-trigger:hover, .size-pill:h
     .featured-content-col { padding: 28px 24px; }
     .blog-cta-inner { padding: 32px 24px; }
 }
+
+/* =========================================================================
+   16. MICRO-ANIMAZIONI MINIMALI SVG (GLOBALI, GPU-ONLY, DISCRETE)
+   Applica respiro delicato e micro-reazioni tattili alle icone SVG del sito
+   senza interferire con la Hero (.hero-house / .wind-turbine).
+   ========================================================================= */
+
+@keyframes enosSvgBreathe {
+    0%, 100% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+        transform: translate3d(0, -2.5px, 0) scale(1.03);
+    }
+}
+
+@keyframes enosSvgSoftPulse {
+    0%, 100% {
+        opacity: 0.92;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+}
+
+@keyframes enosSvgCheckPop {
+    0% {
+        opacity: 0;
+        transform: scale(0.65) rotate(-8deg);
+    }
+    70% {
+        opacity: 1;
+        transform: scale(1.08) rotate(2deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+/* Transizione fluida di base per tutte le icone SVG UI */
+.bento-icon svg,
+.rule-pill svg,
+.macro-banner-title svg,
+.category-title svg,
+.btn-cte-download svg,
+.sub-card-icon svg,
+.service-icon-box svg,
+.service-card-link svg,
+.value-card svg,
+.result-icon svg,
+.floating-time-badge svg,
+.reason-icon-wrap svg,
+.dc-icon svg,
+.dropzone-icon svg,
+.sidebar-pdf-item svg,
+.choice-icon-wrap svg,
+.prev-next-btn svg,
+.prev-back-btn svg,
+.btn-offer-details svg,
+.modal-pdf-btn svg,
+.pb-icon svg,
+.preamble-minor-alert svg,
+.post-read-link svg,
+.social-icon-link svg {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    transform-origin: center;
+    will-change: transform;
+}
+
+/* Respiro minimale a riposo sulle icone principali delle card */
+.bento-icon svg,
+.service-icon-box svg,
+.sub-card-icon svg,
+.reason-icon-wrap svg,
+.choice-icon-wrap svg,
+.pb-icon svg,
+.dc-icon svg,
+.macro-banner-title svg,
+.floating-time-badge svg {
+    animation: enosSvgBreathe 5.2s ease-in-out infinite;
+}
+
+/* Sfasamento temporale discreto per evitare movimento sincrono artificiale */
+.bento-row:nth-child(even) .bento-icon svg,
+.service-bento-card:nth-child(2) .service-icon-box svg,
+.reason-selector-card:nth-child(2) .reason-icon-wrap svg,
+.prev-choice-card:nth-child(2) .choice-icon-wrap svg,
+.privacy-bento-card:nth-child(2) .pb-icon svg,
+.direct-contact-list li:nth-child(2) .dc-icon svg {
+    animation-delay: -1.7s;
+}
+
+.service-bento-card:nth-child(3) .service-icon-box svg,
+.reason-selector-card:nth-child(3) .reason-icon-wrap svg,
+.privacy-bento-card:nth-child(3) .pb-icon svg,
+.direct-contact-list li:nth-child(3) .dc-icon svg {
+    animation-delay: -3.4s;
+}
+
+.service-bento-card:nth-child(4) .service-icon-box svg {
+    animation-delay: -2.5s;
+}
+
+/* Pulsazione leggerissima sui badge informativi */
+.rule-pill svg,
+.result-icon svg,
+.preamble-minor-alert svg {
+    animation: enosSvgSoftPulse 4.6s ease-in-out infinite;
+}
+
+/* Micro-reazione tattile al passaggio del mouse sulle card */
+.bento-card:hover .bento-icon svg,
+.service-bento-card:hover .service-icon-box svg,
+.identity-sub-card:hover .sub-card-icon svg,
+.reason-selector-card:hover .reason-icon-wrap svg,
+.prev-choice-card:hover .choice-icon-wrap svg,
+.privacy-bento-card:hover .pb-icon svg,
+.direct-contact-list li:hover .dc-icon svg,
+.file-dropzone:hover .dropzone-icon svg {
+    animation-play-state: paused;
+    transform: translate3d(0, -3px, 0) scale(1.09) rotate(-3deg);
+}
+
+/* Micro-movimento direzionale per frecce di navigazione */
+.service-card-link:hover svg,
+.post-read-link:hover svg,
+.prev-next-btn:hover svg {
+    transform: translate3d(4px, 0, 0);
+}
+
+.prev-back-btn:hover svg {
+    transform: translate3d(-4px, 0, 0);
+}
+
+/* Micro-movimento verso il basso per icone di download PDF */
+.btn-cte-download:hover svg,
+.sidebar-pdf-item:hover svg,
+.modal-pdf-btn:hover svg {
+    transform: translate3d(0, 2.5px, 0);
+}
+
+/* Icone social nel footer */
+.social-icon-link:hover svg {
+    transform: translate3d(0, -2.5px, 0) scale(1.12);
+}
+
+/* Loghi vettoriali (header, footer, firma) */
+.logo-svg,
+.footer-logo-white,
+.future-signature-logo {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+.logo-svg:hover,
+.footer-logo-white:hover {
+    transform: scale(1.03);
+}
+
+/* Pop-in discreto sul checkmark di conferma form / preventivatore */
+.success-check-circle svg {
+    animation: enosSvgCheckPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Rispetto rigoroso della preferenza di sistema per riduzione movimento */
+@media (prefers-reduced-motion: reduce) {
+    .bento-icon svg,
+    .service-icon-box svg,
+    .sub-card-icon svg,
+    .reason-icon-wrap svg,
+    .choice-icon-wrap svg,
+    .pb-icon svg,
+    .dc-icon svg,
+    .macro-banner-title svg,
+    .floating-time-badge svg,
+    .rule-pill svg,
+    .result-icon svg,
+    .preamble-minor-alert svg,
+    .success-check-circle svg {
+        animation: none !important;
+        transition: none !important;
+    }
+}
