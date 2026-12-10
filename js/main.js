@@ -817,8 +817,8 @@ window.addEventListener('pagehide', function() {
 // Blocco dello scroll durante Preloader o Menu aperto SENZA nascondere la scrollbar (zero layout shift)
 window.addEventListener('wheel', function(e) {
     if (document.body.classList.contains('menu-open') || document.body.classList.contains('is-loading')) {
-        const insideScrollableToc = e.target.closest && e.target.closest('.privacy-toc-list');
-        if (!insideScrollableToc) {
+        const insideScrollable = e.target.closest && e.target.closest('.privacy-toc-list, .overlay-content');
+        if (!insideScrollable) {
             e.preventDefault();
         }
     }
@@ -826,7 +826,10 @@ window.addEventListener('wheel', function(e) {
 
 window.addEventListener('touchmove', function(e) {
     if (document.body.classList.contains('menu-open') || document.body.classList.contains('is-loading')) {
-        e.preventDefault();
+        const insideScrollable = e.target.closest && e.target.closest('.overlay-content, .privacy-toc-list');
+        if (!insideScrollable) {
+            e.preventDefault();
+        }
     }
 }, { passive: false });
 
@@ -865,6 +868,15 @@ window.addEventListener("load", function() {
         }
     }, 1000); 
 });
+
+// 9. REGISTRAZIONE PROGRESSIVE WEB APP SERVICE WORKER (sw.js)
+if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch((err) => {
+            console.warn('[Enos PWA] Registrazione Service Worker non riuscita:', err);
+        });
+    });
+}
 
 // Bootstrap asincrono al caricamento del DOM
 document.addEventListener("DOMContentLoaded", async function() {

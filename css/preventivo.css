@@ -831,16 +831,18 @@ body:has(
     color: var(--premium-orange);
 }
 
-.prev-field-group input {
+.prev-field-group input,
+.prev-field-group select {
     width: 100%;
     padding: 14px 16px;
     border-radius: 14px;
     border: 1.5px solid rgba(11, 23, 54, 0.16);
     background: #FCFBF7;
     font-family: var(--font-body);
-    font-size: 15px;
+    font-size: 16px; /* Minimo 16px per impedire lo zoom automatico su iOS Safari */
     color: var(--premium-navy);
     transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    -webkit-tap-highlight-color: transparent;
 }
 
 .prev-field-group input:focus {
@@ -1186,15 +1188,15 @@ body:has(
    ========================================================================= */
 @media (max-width: 768px) {
     .prev-hero-banner {
-        padding: 138px 5% 52px 5%;
+        padding: calc(116px + env(safe-area-inset-top)) 5% 46px 5%;
     }
 
     .prev-page-wrapper {
-        padding: 36px 4% 90px 4%;
+        padding: 30px 4% calc(84px + env(safe-area-inset-bottom)) 4%;
     }
 
     .prev-wizard-card {
-        padding: 28px 20px;
+        padding: 26px 18px;
         border-radius: 22px;
     }
 
@@ -1204,12 +1206,45 @@ body:has(
         grid-template-columns: 1fr;
     }
 
-    .offer-card-body {
+    .prev-choice-card {
         padding: 24px 20px;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .prev-choice-card:active {
+        transform: scale(0.97);
+    }
+
+    .prev-step-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .prev-step-actions.align-right {
+        flex-direction: column;
+    }
+
+    .prev-next-btn,
+    .prev-back-btn,
+    .prev-submit-btn {
+        width: 100%;
+        min-height: 52px;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .prev-next-btn:active,
+    .prev-back-btn:active,
+    .prev-submit-btn:active {
+        transform: scale(0.98);
+    }
+
+    .offer-card-body {
+        padding: 22px 18px;
     }
 
     .offer-top-ribbon {
-        padding: 14px 20px;
+        padding: 14px 18px;
     }
 
     .prev-progress-track {
@@ -1222,7 +1257,7 @@ body:has(
     }
 
     .prev-modal-dialog {
-        padding: 28px 22px;
+        padding: 28px 20px calc(24px + env(safe-area-inset-bottom)) 20px;
     }
 
     .offer-cta-row {
@@ -1233,6 +1268,7 @@ body:has(
     .btn-offer-details,
     .btn-offer-want {
         width: 100%;
+        min-height: 52px;
         justify-content: center;
     }
 }

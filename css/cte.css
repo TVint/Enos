@@ -1,0 +1,169 @@
+/* =========================================================================
+   OTTIMIZZAZIONE MOBILE APP-LIKE — PAGINA OFFERTE CTE (css/cte.css)
+   Mantiene intatta la resa desktop (gestita in css/style.css) e introduce
+   una UX nativa per smartphone (<= 768px): tab sticky/scorrevole, card
+   compatte 24px a colonna singola, bottoni download full-width, zero overflow.
+   ========================================================================= */
+
+@media (max-width: 768px) {
+    .cte-hero-banner {
+        padding: calc(116px + env(safe-area-inset-top)) 5% 48px 5%;
+    }
+
+    .cte-hero-inner h1 {
+        font-size: clamp(28px, 7.6vw, 38px);
+        margin-bottom: 14px;
+    }
+
+    .cte-hero-inner p {
+        font-size: 15px;
+        margin-bottom: 24px;
+    }
+
+    .golden-rules-bar {
+        gap: 10px;
+    }
+
+    .rule-pill {
+        width: 100%;
+        justify-content: center;
+        padding: 10px 14px;
+        font-size: 12.5px;
+    }
+
+    .cte-page-wrapper {
+        padding: 36px 4% 88px 4%;
+    }
+
+    /* Pannello filtri CTE: barra macro Luce/Gas sticky e scorrevole su mobile */
+    .cte-controls-panel {
+        position: sticky;
+        top: calc(64px + env(safe-area-inset-top));
+        z-index: 90;
+        background: rgba(249, 247, 242, 0.94);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(11, 23, 54, 0.1);
+        border-radius: 18px;
+        padding: 14px 12px;
+        margin-bottom: 30px;
+        box-shadow: 0 12px 28px rgba(11, 23, 54, 0.08);
+    }
+
+    .filter-group-row {
+        gap: 8px;
+        width: 100%;
+    }
+
+    .filter-label {
+        font-size: 11px;
+        letter-spacing: 0.8px;
+    }
+
+    .cte-filter-bar {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        width: 100%;
+        gap: 8px;
+        padding-bottom: 2px;
+    }
+
+    .cte-filter-bar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .filter-tab {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        min-height: 40px;
+        padding: 9px 15px;
+        font-size: 12.5px;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .filter-tab:active {
+        transform: scale(0.97);
+    }
+
+    /* Banner macro-sezione Luce / Gas */
+    .macro-section-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 20px;
+        border-radius: 18px;
+    }
+
+    .macro-banner-title h2 {
+        font-size: 20px;
+    }
+
+    .macro-index-pill {
+        width: 100%;
+        text-align: center;
+        font-size: 11.5px;
+        padding: 8px 12px;
+    }
+
+    /* Card offerte: colonna singola, padding compatto 24px, nessun overflow */
+    .cte-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .cte-card {
+        padding: 24px;
+        border-radius: 20px;
+        min-width: 0;
+    }
+
+    .cte-badges-row {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .cte-code {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+        font-size: 10.5px;
+    }
+
+    .price-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+
+    .price-row strong {
+        text-align: left;
+        word-break: break-word;
+    }
+
+    /* Bottoni download PDF full-width e tap-friendly */
+    .cte-actions {
+        width: 100%;
+    }
+
+    .btn-cte-download {
+        width: 100%;
+        min-height: 50px;
+        justify-content: center;
+        text-align: center;
+        padding: 13px 16px;
+        font-size: 13.5px;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn-cte-download:active {
+        transform: scale(0.98);
+    }
+
+    .cte-alt-pdf-link {
+        display: block;
+        text-align: center;
+        padding: 8px 4px;
+    }
+}

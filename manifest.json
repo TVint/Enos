@@ -1,0 +1,27 @@
+{
+    "name": "Enos Energia",
+    "short_name": "Enos",
+    "description": "Luce e gas 100% digitali, chiari e senza sorprese. Calcola il tuo preventivo su misura e consulta le offerte CTE.",
+    "start_url": "/index.html",
+    "scope": "/",
+    "display": "standalone",
+    "orientation": "portrait-primary",
+    "background_color": "#F9F7F2",
+    "theme_color": "#0B1736",
+    "lang": "it",
+    "categories": ["utilities", "finance", "lifestyle"],
+    "icons": [
+        {
+            "src": "img/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "img/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ]
+}

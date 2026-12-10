@@ -419,9 +419,106 @@
 }
 
 @media (max-width: 768px) {
-    .app-entrance-wrapper { left: 4%; width: 150px; bottom: 110px; }
-    .hero-house-container { right: 2%; width: 280px; bottom: 115px; }
-    .turbine-main { right: 4%; bottom: 135px; width: 90px; }
-    .turbine-back-1 { right: 1%; bottom: 110px; width: 90px; }
-    .turbine-back-2 { display: none; }
+    /* Dynamic Viewport Height: evita salti dovuti alla barra indirizzi mobile */
+    .hero-section {
+        height: 100dvh;
+        min-height: 600px;
+        padding-top: calc(74px + env(safe-area-inset-top));
+        padding-bottom: 180px;
+        justify-content: center;
+    }
+
+    .hero-content {
+        margin-top: -4vh;
+        padding: 0 20px;
+        max-width: 100%;
+        z-index: 25;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(30px, 8.6vw, 42px);
+        line-height: 1.16;
+        margin-bottom: 14px;
+    }
+
+    .hero-content p {
+        font-size: clamp(16px, 4.4vw, 19px);
+        margin-bottom: 28px;
+    }
+
+    /* CTA in colonna full-width (max 320px), altezza minima 52px per tap col pollice */
+    .hero-section .hero-cta-group {
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        max-width: 320px;
+        margin: 0 auto;
+    }
+
+    .hero-section .hero-cta-group .btn-cta {
+        width: 100%;
+        min-height: 52px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 14px 20px;
+    }
+
+    /* Nasconde il mockup telefono fluttuante su smartphone per lasciare spazio ai contenuti */
+    .app-entrance-wrapper {
+        display: none !important;
+    }
+
+    /* Ribilanciamento casa + 3 turbine eoliche nella fascia bassa senza coprire testi/CTA */
+    .hero-green-floor {
+        height: 105px;
+    }
+
+    .hero-house-container {
+        width: 260px;
+        right: -18px;
+        bottom: 72px;
+        z-index: 14;
+    }
+
+    .wind-turbine-container {
+        width: 78px;
+    }
+
+    .turbine-main {
+        right: 12%;
+        bottom: 92px;
+        z-index: 10;
+    }
+
+    .turbine-back-1 {
+        right: 3%;
+        bottom: 74px;
+        transform: scale(0.68);
+        z-index: 9;
+    }
+
+    .turbine-back-2 {
+        display: block;
+        right: 22%;
+        bottom: 66px;
+        transform: scale(0.48);
+        opacity: 0.6;
+        filter: none;
+        z-index: 8;
+    }
+
+    /* Performance GPU Mobile 60fps: alleggerisce blur pesanti delle nuvole */
+    .cloud,
+    .cloud-1,
+    .cloud-2,
+    .cloud-3 {
+        filter: blur(3px);
+    }
+
+    .sun,
+    .moon {
+        transform: scale(0.72);
+    }
 }
