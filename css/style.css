@@ -5179,7 +5179,7 @@ body:has(a:hover, button:hover, .btn-cta:hover, .faq-trigger:hover, .size-pill:h
         transform: translateY(-2px) !important;
     }
 
-    /* Info secondarie affiancate una accanto all'altra per recuperare spazio in altezza */
+    /* Info secondarie: semplice lista inline separata da "—" senza bordature né grafica */
     .secondary-nav {
         display: flex;
         flex-direction: row;
@@ -5187,25 +5187,35 @@ body:has(a:hover, button:hover, .btn-cta:hover, .faq-trigger:hover, .size-pill:h
         justify-content: center;
         align-items: center;
         text-align: center;
-        gap: 6px 8px;
-        padding-top: 12px;
-        border-top: 1px solid rgba(255, 255, 255, 0.14);
+        gap: 4px 0;
+        padding-top: 10px;
+        border-top: none;
         width: 100%;
     }
 
     .secondary-nav a {
         margin-left: 0;
-        font-size: 11px;
-        line-height: 1.2;
-        padding: 6px 10px;
-        border-radius: 50px;
-        background: rgba(255, 255, 255, 0.07);
-        border: 1px solid rgba(255, 255, 255, 0.14);
-        color: rgba(255, 255, 255, 0.88);
+        font-size: 11.5px;
+        line-height: 1.45;
+        padding: 2px 0;
+        border-radius: 0;
+        background: transparent;
+        border: none;
+        color: rgba(255, 255, 255, 0.72);
     }
 
     .secondary-nav a::after {
         display: none;
+    }
+
+    .secondary-nav a:not(:last-child)::after {
+        content: "\00a0—\00a0";
+        position: static;
+        display: inline;
+        width: auto;
+        height: auto;
+        background: none;
+        color: rgba(255, 255, 255, 0.35);
     }
 
     .overlay-footer {
