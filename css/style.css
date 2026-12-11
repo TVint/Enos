@@ -524,6 +524,7 @@ body:has(a:hover, button:hover, .btn-cta:hover, .faq-trigger:hover, .size-pill:h
 .overlay-menu.active .main-nav a:nth-child(3) { transition-delay: 0.41s; }
 .overlay-menu.active .main-nav a:nth-child(4) { transition-delay: 0.49s; }
 .overlay-menu.active .main-nav a:nth-child(5) { transition-delay: 0.57s; }
+.overlay-menu.active .main-nav a:nth-child(6) { transition-delay: 0.65s; }
 
 .overlay-menu.active .secondary-nav a:nth-child(1) { transition-delay: 0.4s; }
 .overlay-menu.active .secondary-nav a:nth-child(2) { transition-delay: 0.45s; }
