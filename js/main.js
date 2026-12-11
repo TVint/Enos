@@ -192,6 +192,13 @@ function initAppInteractions() {
         });
     }
 
+    // 1b. EVIDENZIA VOCE ATTIVA NELLA MOBILE BOTTOM NAV
+    const currentFile = window.location.pathname.split('/').pop() || 'index.html';
+    document.querySelectorAll('.mobile-bottom-nav .mobile-nav-item').forEach((item) => {
+        const page = item.getAttribute('data-nav-page');
+        item.classList.toggle('is-active', page === currentFile);
+    });
+
     // 2. LOGICA STICKY HEADER
     const header = document.querySelector('.main-header');
     const hero = document.querySelector('.hero-section');
