@@ -893,32 +893,33 @@ body:has(a:hover, button:hover, .btn-cta:hover, .faq-trigger:hover, .size-pill:h
 }
 
 .faq-grid {
-    max-width: 1400px;
+    max-width: 980px;
+    width: 92%;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0px; 
+    grid-template-columns: 1fr;
+    gap: 0px;
     border: 1px solid rgba(11, 23, 54, 0.08);
-    box-shadow: 0 30px 60px rgba(11, 23, 54, 0.02);
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 24px 55px rgba(11, 23, 54, 0.05);
     background-color: #FFFFFF;
 }
 
 .faq-card {
     background-color: #FFFFFF;
-    border: 1px solid rgba(11, 23, 54, 0.04);
-    padding: 45px;
+    border: none;
+    border-bottom: 1px solid rgba(11, 23, 54, 0.07);
+    padding: 26px 36px;
     box-sizing: border-box;
-    transition: background-color 0.4s ease, box-shadow 0.4s ease;
+    transition: background-color 0.35s ease, box-shadow 0.35s ease;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
 }
 
-.faq-card:last-child:nth-child(odd) {
-    grid-column: span 2;
-    width: 50%;
-    margin: 0 auto;
-    border-top: none;
+.faq-card:last-child {
+    border-bottom: none;
 }
 
 .faq-trigger {
@@ -986,10 +987,9 @@ body:has(a:hover, button:hover, .btn-cta:hover, .faq-trigger:hover, .size-pill:h
 }
 
 @media (max-width: 991px) {
-    .faq-grid { grid-template-columns: 1fr; }
-    .faq-card { padding: 35px 25px; }
-    .faq-card:last-child:nth-child(odd) { width: 100%; border-top: 1px solid rgba(11, 23, 54, 0.04); }
-    .faq-trigger { font-size: 17px; }
+    .faq-grid { width: 94%; border-radius: 18px; }
+    .faq-card { padding: 22px 22px; }
+    .faq-trigger { font-size: 16.5px; }
 }
 
 /* =========================================================================
