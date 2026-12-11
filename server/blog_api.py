@@ -134,10 +134,6 @@ class EnosBlogHandler(SimpleHTTPRequestHandler):
                 "published": bool(data.get("published", True)),
             }
 
-            if new_post["featured"]:
-                for p in posts:
-                    p["featured"] = False
-
             posts.insert(0, new_post)
             write_posts(posts)
             self._send_json(201, {"ok": True, "post": new_post})
@@ -173,9 +169,6 @@ class EnosBlogHandler(SimpleHTTPRequestHandler):
             if "published" in data:
                 target["published"] = bool(data["published"])
             if "featured" in data:
-                if bool(data["featured"]):
-                    for p in posts:
-                        p["featured"] = False
                 target["featured"] = bool(data["featured"])
 
             write_posts(posts)

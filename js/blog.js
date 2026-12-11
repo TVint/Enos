@@ -129,35 +129,45 @@
 
         if (posts.length === 0) return;
 
-        const featured = posts.find((p) => p.featured) || posts[0];
-        const others = posts.filter((p) => p.id !== featured.id);
+        const featuredPosts = posts.filter((p) => Boolean(p.featured));
+        const gridPosts = posts.filter((p) => !p.featured);
 
-        // Render Featured Post
-        const fMeta = CATEGORY_META[featured.category] || { label: featured.category || 'News', badge: 'orange' };
-        featuredSection.innerHTML = `
-            <article class="blog-featured-card" data-blog-category="${escapeHtml(featured.category)}">
-                <div class="featured-img-col">
-                    <img src="${escapeHtml(featured.image || 'img/A.jpg')}" alt="${escapeHtml(featured.title)}" loading="lazy">
-                    <span class="featured-ribbon">IN PRIMO PIANO</span>
-                </div>
-                <div class="featured-content-col">
-                    <div class="post-meta-row">
-                        <span class="post-cat-badge ${fMeta.badge}">${escapeHtml(fMeta.label)}</span>
-                        <time datetime="${escapeHtml(featured.date)}">${formatItalianDate(featured.date)}</time>
-                        <span>&bull; ${escapeHtml(featured.readTime || '4 min')} di lettura</span>
-                    </div>
-                    <h2>${escapeHtml(featured.title)}</h2>
-                    <p>${escapeHtml(featured.excerpt)}</p>
-                    <div class="featured-footer" style="display:flex;gap:12px;flex-wrap:wrap;">
-                        <button type="button" class="btn-cta btn-solid" data-read-post="${escapeHtml(featured.id)}">Leggi articolo</button>
-                        ${featured.ctaUrl ? `<a href="${escapeHtml(featured.ctaUrl)}" class="btn-cta btn-outline-dark">${escapeHtml(featured.ctaLabel || 'Scopri di più')}</a>` : ''}
-                    </div>
-                </div>
-            </article>
-        `;
+        // Render Featured Posts (0 -> nascosto e tutti in griglia; 1+ -> impilati a larghezza piena)
+        if (featuredPosts.length === 0) {
+            featuredSection.innerHTML = '';
+            featuredSection.hidden = true;
+        } else {
+            featuredSection.hidden = false;
+            featuredSection.innerHTML = featuredPosts
+                .map((featured) => {
+                    const fMeta = CATEGORY_META[featured.category] || { label: featured.category || 'News', badge: 'orange' };
+                    return `
+                        <article class="blog-featured-card" data-blog-category="${escapeHtml(featured.category)}">
+                            <div class="featured-img-col">
+                                <img src="${escapeHtml(featured.image || 'img/A.jpg')}" alt="${escapeHtml(featured.title)}" loading="lazy">
+                                <span class="featured-ribbon">IN PRIMO PIANO</span>
+                            </div>
+                            <div class="featured-content-col">
+                                <div class="post-meta-row">
+                                    <span class="post-cat-badge ${fMeta.badge}">${escapeHtml(fMeta.label)}</span>
+                                    <time datetime="${escapeHtml(featured.date)}">${formatItalianDate(featured.date)}</time>
+                                    <span>&bull; ${escapeHtml(featured.readTime || '4 min')} di lettura</span>
+                                </div>
+                                <h2>${escapeHtml(featured.title)}</h2>
+                                <p>${escapeHtml(featured.excerpt)}</p>
+                                <div class="featured-footer" style="display:flex;gap:12px;flex-wrap:wrap;">
+                                    <button type="button" class="btn-cta btn-solid" data-read-post="${escapeHtml(featured.id)}">Leggi articolo</button>
+                                    ${featured.ctaUrl ? `<a href="${escapeHtml(featured.ctaUrl)}" class="btn-cta btn-outline-dark">${escapeHtml(featured.ctaLabel || 'Scopri di più')}</a>` : ''}
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                })
+                .join('');
+        }
 
-        // Render Grid Posts
-        gridContainer.innerHTML = others
+        // Render Grid Posts (tutti quelli non in evidenza)
+        gridContainer.innerHTML = gridPosts
             .map((post) => {
                 const meta = CATEGORY_META[post.category] || { label: post.category || 'News', badge: 'navy' };
                 return `
@@ -192,17 +202,24 @@
             });
         });
 
-        // Collega i filtri categoria anche sugli articoli renderizzati dinamicamente
+        // Collega i filtri categoria sia agli articoli in evidenza sia a quelli in griglia
         const pills = document.querySelectorAll('.blog-cat-pill');
         pills.forEach((pill) => {
             pill.addEventListener('click', () => {
                 const filter = pill.getAttribute('data-blog-filter') || 'all';
                 pills.forEach((p) => p.classList.remove('active'));
                 pill.classList.add('active');
-                gridContainer.querySelectorAll('.blog-post-card').forEach((card) => {
+
+                const allCards = document.querySelectorAll('#blog-featured-container .blog-featured-card, #blog-posts-grid .blog-post-card');
+                allCards.forEach((card) => {
                     const cat = card.getAttribute('data-blog-category');
                     card.style.display = filter === 'all' || cat === filter ? '' : 'none';
                 });
+
+                if (featuredPosts.length > 0) {
+                    const visibleFeatured = featuredSection.querySelectorAll('.blog-featured-card:not([style*="display: none"])').length;
+                    featuredSection.hidden = visibleFeatured === 0;
+                }
             });
         });
     });

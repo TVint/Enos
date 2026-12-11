@@ -185,6 +185,7 @@ body {
     cursor: pointer;
 }
 .item-btn:hover { border-color: var(--orange); color: var(--orange); }
+.item-btn.is-featured-btn { background: rgba(224, 198, 56, 0.25); border-color: #C79F1B; color: #7C5C00; }
 .item-btn.del:hover { border-color: #C93B2B; color: #C93B2B; }
 
 /* Editor Form */

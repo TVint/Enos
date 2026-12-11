@@ -4623,10 +4623,17 @@ body:has(a:hover, button:hover, .btn-cta:hover, .faq-trigger:hover, .size-pill:h
     box-shadow: 0 6px 18px rgba(11, 23, 54, 0.16);
 }
 
-/* Articolo in primo piano (Featured Bento) */
+/* Articoli in primo piano (Featured Bento: 1 o più a larghezza piena) */
 .blog-featured-section {
     max-width: 1280px;
     margin: 0 auto 48px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.blog-featured-section[hidden] {
+    display: none !important;
 }
 
 .blog-featured-card {

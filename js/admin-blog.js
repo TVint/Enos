@@ -123,6 +123,7 @@
                         <h3>${escapeHtml(post.title)}</h3>
                         <div class="post-item-actions">
                             <button type="button" class="item-btn" data-action="edit" data-id="${escapeHtml(post.id)}">Modifica</button>
+                            <button type="button" class="item-btn ${post.featured ? 'is-featured-btn' : ''}" data-action="toggle-featured" data-id="${escapeHtml(post.id)}">${post.featured ? '★ In evidenza' : '☆ In evidenza'}</button>
                             <button type="button" class="item-btn" data-action="toggle-pub" data-id="${escapeHtml(post.id)}">${post.published === false ? 'Pubblica' : 'Nascondi'}</button>
                             <button type="button" class="item-btn del" data-action="delete" data-id="${escapeHtml(post.id)}">Elimina</button>
                         </div>
@@ -138,6 +139,7 @@
                     if (!target) return;
 
                     if (action === 'edit') loadIntoEditor(target);
+                    if (action === 'toggle-featured') toggleFeatured(target);
                     if (action === 'toggle-pub') togglePublish(target);
                     if (action === 'delete') deletePost(target);
                 });
@@ -175,6 +177,26 @@
                 posts = [];
             }
             renderList();
+        }
+
+        async function toggleFeatured(post) {
+            const nextState = !Boolean(post.featured);
+            if (apiAvailable) {
+                const res = await fetch(`${getBlogApiBase()}/${encodeURIComponent(post.id)}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json', 'X-Admin-Token': adminToken },
+                    body: JSON.stringify({ featured: nextState })
+                });
+                if (!res.ok) return showToast('Errore aggiornamento evidenza (verifica il token).', true);
+                await loadPosts();
+                if (editingId === post.id) f.featured.checked = nextState;
+                showToast(nextState ? 'Articolo messo in evidenza (larghezza piena).' : 'Articolo rimosso da in evidenza (spostato in griglia).');
+            } else {
+                post.featured = nextState;
+                if (editingId === post.id) f.featured.checked = nextState;
+                renderList();
+                showToast('Aggiornato in locale: clicca "Esporta JSON" per salvare data/blog-posts.json.');
+            }
         }
 
         async function togglePublish(post) {
@@ -249,7 +271,6 @@
                 resetEditor();
                 showToast(isEdit ? 'Articolo aggiornato su server!' : 'Nuovo articolo pubblicato su server!');
             } else {
-                if (payload.featured) posts.forEach((p) => { p.featured = false; });
                 if (editingId) {
                     const idx = posts.findIndex((p) => p.id === editingId);
                     if (idx !== -1) posts[idx] = { ...posts[idx], ...payload };
