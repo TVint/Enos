@@ -273,13 +273,15 @@
     bottom: 50px;
     left: 8%;
     width: clamp(180px, 18vw, 320px); 
-    z-index: 15;
+    z-index: 900;
     opacity: 0;
     transform: translateY(60px);
     animation: appEntrance 1.2s cubic-bezier(0.215, 0.610, 0.355, 1) forwards 1s;
 }
 
 .app-floating-wrapper {
+    position: relative;
+    z-index: 900;
     display: block;
     width: 100%;
     animation: floatApp 5s ease-in-out infinite;
