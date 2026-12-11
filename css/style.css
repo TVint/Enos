@@ -5255,13 +5255,13 @@ body:has(a:hover, button:hover, .btn-cta:hover, .faq-trigger:hover, .size-pill:h
         width: 100%;
         z-index: 950;
         display: grid;
-        grid-template-columns: repeat(5, 1fr);
+        grid-template-columns: repeat(6, 1fr);
         align-items: center;
         background: linear-gradient(120deg, rgba(11, 23, 54, 0.96) 0%, rgba(22, 74, 68, 0.96) 52%, rgba(222, 106, 35, 0.92) 100%);
         backdrop-filter: blur(14px);
         -webkit-backdrop-filter: blur(14px);
         border-top: 1.5px solid rgba(224, 198, 56, 0.55);
-        padding: 6px 4px calc(6px + env(safe-area-inset-bottom)) 4px;
+        padding: 6px 2px calc(6px + env(safe-area-inset-bottom)) 2px;
         box-shadow: 0 -10px 30px rgba(11, 23, 54, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.18);
         transition: transform 0.3s ease, opacity 0.3s ease;
     }
@@ -5279,21 +5279,22 @@ body:has(a:hover, button:hover, .btn-cta:hover, .faq-trigger:hover, .size-pill:h
         align-items: center;
         justify-content: center;
         gap: 3px;
-        padding: 6px 2px;
-        border-radius: 12px;
+        padding: 6px 1px;
+        border-radius: 10px;
         text-decoration: none;
         color: rgba(255, 255, 255, 0.84);
         font-family: var(--font-heading);
-        font-size: 10px;
+        font-size: 9px;
         font-weight: 600;
-        letter-spacing: 0.2px;
+        letter-spacing: 0.1px;
+        white-space: nowrap;
         transition: color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
         -webkit-tap-highlight-color: transparent;
     }
 
     .mobile-nav-item svg {
-        width: 20px;
-        height: 20px;
+        width: 19px;
+        height: 19px;
         flex-shrink: 0;
     }
 

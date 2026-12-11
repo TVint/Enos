@@ -5,7 +5,7 @@
    - Cache-First (con aggiornamento in background) per asset statici (CSS, JS, SVG, IMG)
    ========================================================================= */
 
-const CACHE_VERSION = 'enos-pwa-v1.0.6';
+const CACHE_VERSION = 'enos-pwa-v1.0.7';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 
@@ -14,6 +14,7 @@ const PRECACHE_ASSETS = [
     './index.html',
     './cte.html',
     './preventivo.html',
+    './blog.html',
     './offline.html',
     './manifest.json',
     './components/header.html',
