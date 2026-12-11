@@ -22,6 +22,7 @@
         endpoints: {
             quote: '/api/v1/crm/quotes',     // POST application/json (da preventivo.html)
             contact: '/api/v1/crm/leads',    // POST multipart/form-data (da contatti.html)
+            blog: '/api/v1/blog/posts',      // GET/POST/PUT/DELETE JSON (da blog.html & admin-blog.html)
             clientAreaUrl: '#area-clienti'   // <-- Es. 'https://portale.enosenergia.it/login'
         },
         defaultHeaders: {

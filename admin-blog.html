@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#0B1736">
+    <link rel="icon" type="image/png" href="img/icon-192.png">
+    <title>Gestione Blog — Enos Energia Backoffice</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/admin-blog.css">
+</head>
+<body>
+
+    <!-- SCHERMATA ACCESSO MINIMALE CON TOKEN -->
+    <div id="admin-auth-gate" class="auth-gate">
+        <div class="auth-card">
+            <img src="img/logo_enos.svg" alt="Enos Energia" class="auth-logo">
+            <span class="admin-kicker">ENOS BLOG BACKOFFICE</span>
+            <h1>Accesso Redazione</h1>
+            <p>Inserisci il token amministratore per creare, modificare o eliminare gli articoli del blog.</p>
+            <form id="admin-login-form">
+                <label for="admin-token-input">Token di accesso</label>
+                <input type="password" id="admin-token-input" placeholder="Default locale: enos2026" required autocomplete="current-password">
+                <button type="submit" class="btn-primary">Accedi al pannello</button>
+                <p id="auth-error-msg" class="auth-error" hidden></p>
+            </form>
+            <a href="blog.html" class="back-site-link">&larr; Torna al Blog pubblico</a>
+        </div>
+    </div>
+
+    <!-- DASHBOARD GESTIONE BLOG -->
+    <div id="admin-app" class="admin-app" hidden>
+        <header class="admin-topbar">
+            <div class="topbar-left">
+                <img src="img/logo_enos_white.svg" alt="Enos Energia" class="topbar-logo">
+                <div>
+                    <strong>Blog Manager</strong>
+                    <span id="backend-status-badge" class="status-badge">Verifica connessione...</span>
+                </div>
+            </div>
+            <div class="topbar-actions">
+                <button type="button" id="btn-export-json" class="btn-ghost" title="Scarica data/blog-posts.json aggiornato">Esporta JSON</button>
+                <a href="blog.html" target="_blank" rel="noopener noreferrer" class="btn-ghost">Vedi Blog &nearr;</a>
+                <button type="button" id="btn-logout" class="btn-ghost danger">Esci</button>
+            </div>
+        </header>
+
+        <main class="admin-grid">
+            <!-- COLONNA SINISTRA: LISTA ARTICOLI -->
+            <section class="admin-panel list-panel">
+                <div class="panel-head">
+                    <h2>Articoli (<span id="posts-count">0</span>)</h2>
+                    <button type="button" id="btn-new-post" class="btn-primary sm">+ Nuovo articolo</button>
+                </div>
+                <div id="admin-posts-list" class="posts-list"></div>
+            </section>
+
+            <!-- COLONNA DESTRA: EDITOR ARTICOLO -->
+            <section class="admin-panel editor-panel">
+                <div class="panel-head">
+                    <h2 id="editor-heading">Nuovo Articolo</h2>
+                    <span id="editor-mode-pill" class="mode-pill">Creazione</span>
+                </div>
+
+                <form id="post-editor-form" class="editor-form">
+                    <input type="hidden" id="edit-id">
+
+                    <div class="field">
+                        <label for="edit-title">Titolo articolo *</label>
+                        <input type="text" id="edit-title" required placeholder="Es. Come risparmiare sulla bolletta luce nel 2026">
+                    </div>
+
+                    <div class="field-row-3">
+                        <div class="field">
+                            <label for="edit-category">Categoria</label>
+                            <select id="edit-category">
+                                <option value="bolletta">Guida alla Bolletta</option>
+                                <option value="mercato">Mercato &amp; Tariffe</option>
+                                <option value="innovazione">Innovazione &amp; AI</option>
+                                <option value="risparmio">Consigli di Risparmio</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="edit-date">Data pubblicazione</label>
+                            <input type="date" id="edit-date" required>
+                        </div>
+                        <div class="field">
+                            <label for="edit-readtime">Tempo di lettura</label>
+                            <input type="text" id="edit-readtime" value="4 min" placeholder="Es. 4 min">
+                        </div>
+                    </div>
+
+                    <div class="field-row-2">
+                        <div class="field">
+                            <label for="edit-image">Immagine copertina</label>
+                            <select id="edit-image">
+                                <option value="img/A.jpg">img/A.jpg (Comparatore / AI)</option>
+                                <option value="img/B.jpg">img/B.jpg (Prezzi / Bolletta)</option>
+                                <option value="img/C.jpg">img/C.jpg (Digitale / Mercato)</option>
+                                <option value="img/D.jpg">img/D.jpg (Casa / Risparmio)</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="edit-cta-url">Link CTA articolo (opzionale)</label>
+                            <input type="text" id="edit-cta-url" value="preventivo.html" placeholder="preventivo.html o cte.html">
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="edit-cta-label">Testo CTA articolo</label>
+                        <input type="text" id="edit-cta-label" value="Calcola il tuo preventivo" placeholder="Es. Calcola il tuo preventivo">
+                    </div>
+
+                    <div class="field">
+                        <label for="edit-excerpt">Estratto breve (visibile nella card) *</label>
+                        <textarea id="edit-excerpt" rows="2" required placeholder="Breve sintesi di 1-2 righe..."></textarea>
+                    </div>
+
+                    <div class="field">
+                        <label for="edit-content">Testo completo dell'articolo *</label>
+                        <textarea id="edit-content" rows="7" required placeholder="Scrivi qui il contenuto completo (separa i paragrafi con una riga vuota)..."></textarea>
+                    </div>
+
+                    <div class="toggle-row">
+                        <label class="checkbox-pill">
+                            <input type="checkbox" id="edit-published" checked>
+                            <span>Pubblicato sul sito</span>
+                        </label>
+                        <label class="checkbox-pill">
+                            <input type="checkbox" id="edit-featured">
+                            <span>Imposta "In primo piano"</span>
+                        </label>
+                    </div>
+
+                    <div id="editor-toast" class="editor-toast" hidden></div>
+
+                    <div class="editor-actions">
+                        <button type="submit" class="btn-primary" id="btn-save-post">Salva articolo</button>
+                        <button type="button" class="btn-ghost" id="btn-reset-editor">Annulla</button>
+                    </div>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/crm-config.js"></script>
+    <script src="js/admin-blog.js"></script>
+</body>
+</html>

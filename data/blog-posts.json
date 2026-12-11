@@ -1,0 +1,58 @@
+[
+  {
+    "id": "post-analisi-bolletta-ai",
+    "title": "Come funziona l'analisi intelligente della bolletta: perché non esiste una tariffa uguale per tutti",
+    "excerpt": "Ogni famiglia e ogni impresa concentra i propri consumi in fasce orarie e stagioni diverse. Scopri come il nostro comparatore brevettato legge i dati reali della tua fornitura per individuare la taglia energetica più coerente con le tue abitudini.",
+    "content": "Scegliere una fornitura di luce o gas guardando solo il prezzo unitario è uno degli errori più comuni nel mercato libero. Due famiglie con lo stesso consumo annuo possono avere profili completamente diversi: chi vive la casa soprattutto la sera e nei weekend risparmia con una struttura multioraria, mentre chi lavora in smart working beneficia di una fascia unica equilibrata.\n\nIl comparatore brevettato di Enos Energia analizza i dati storici presenti in bolletta, individua la distribuzione reale dei kWh e degli Smc e abbina il profilo alla taglia più coerente (S, M o L), evitando sia quote fisse sovradimensionate sia spread variabili penalizzanti.",
+    "category": "innovazione",
+    "date": "2026-11-10",
+    "readTime": "4 min",
+    "image": "img/A.jpg",
+    "ctaLabel": "Prova l'analisi sulla tua bolletta",
+    "ctaUrl": "preventivo.html",
+    "featured": true,
+    "published": true
+  },
+  {
+    "id": "post-guida-bolletta-pod-pdr",
+    "title": "POD, PdR, fasce F1-F2-F3 e quota fissa: la guida semplice per leggere la bolletta",
+    "excerpt": "Impariamo a distinguere la spesa per la materia energia dagli oneri di sistema e trasporto, per capire davvero dove possiamo ottimizzare i costi annuali.",
+    "content": "Ogni bolletta luce e gas è suddivisa in quattro grandi voci: Spesa per la materia energia (l'unica parte determinata dal fornitore), Spesa per il trasporto e gestione del contatore, Oneri di sistema e Imposte/IVA.\n\nConoscere il proprio codice POD (per la luce) o PdR (per il gas) e leggere la ripartizione dei consumi nelle fasce F1, F2 e F3 ti permette di valutare con chiarezza qualsiasi offerta commerciale e verificare il peso reale della quota fissa annua (CCV).",
+    "category": "bolletta",
+    "date": "2026-11-04",
+    "readTime": "5 min",
+    "image": "img/B.jpg",
+    "ctaLabel": "Scarica il Glossario Ufficiale (PDF)",
+    "ctaUrl": "pdf/GLOSSARIO%20ENERGIA%20ELETTRICA%20ALLEGATO%20A.pdf",
+    "featured": false,
+    "published": true
+  },
+  {
+    "id": "post-pun-psv-indici",
+    "title": "PUN Index GME e PSV Gas: cosa sono e come influenzano le offerte a prezzo variabile",
+    "excerpt": "Una panoramica chiara sugli indici all'ingrosso dell'energia elettrica e del gas naturale in Italia e sui vantaggi della trasparenza tariffaria.",
+    "content": "Il PUN Index GME (Prezzo Unico Nazionale) è il prezzo di riferimento all'ingrosso dell'energia elettrica scambiata in Italia, mentre il PSV (Punto di Scambio Virtuale) è il riferimento principale per il gas naturale.\n\nNelle offerte indicizzate Enos Energia il prezzo della materia prima segue fedelmente questi indici pubblici e trasparenti, con l'aggiunta di un contributo al consumo (parametro α) fisso e garantito per 12 mesi.",
+    "category": "mercato",
+    "date": "2026-10-25",
+    "readTime": "4 min",
+    "image": "img/C.jpg",
+    "ctaLabel": "Esplora le condizioni tecniche (CTE)",
+    "ctaUrl": "cte.html",
+    "featured": false,
+    "published": true
+  },
+  {
+    "id": "post-taglie-energetiche-sml",
+    "title": "Taglia S, M o L? Come capire qual è il profilo energetico della tua casa o della tua impresa",
+    "excerpt": "Proprio come un abito su misura, una fornitura energetica funziona meglio quando è calibrata sui kWh e sugli Smc che consumi realmente durante l'anno.",
+    "content": "La gamma Enos Energia è organizzata in tre taglie intuitive: Taglia S per consumi contenuti e quota fissa minima; Taglia M per famiglie e piccole attività con consumi medi equilibrati; Taglia L per abitazioni energivore, aziende e PMI dove conta ridurre al minimo lo spread sul singolo kWh o Smc.\n\nPuoi verificare in meno di un minuto la proposta più coerente usando il nostro Preventivatore Multi-Step online.",
+    "category": "risparmio",
+    "date": "2026-10-14",
+    "readTime": "3 min",
+    "image": "img/D.jpg",
+    "ctaLabel": "Configura il tuo preventivo",
+    "ctaUrl": "preventivo.html",
+    "featured": false,
+    "published": true
+  }
+]

@@ -5414,3 +5414,47 @@ body:has(a:hover, button:hover, .btn-cta:hover, .faq-trigger:hover, .size-pill:h
         animation: none !important;
     }
 }
+
+/* Modale lettore articolo Blog (usato da js/blog.js su blog.html) */
+#blog-reader-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(11, 23, 54, 0.72);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    z-index: 2500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+#blog-reader-modal[hidden] {
+    display: none !important;
+}
+
+#blog-reader-modal .prev-modal-dialog {
+    background: var(--white);
+    border-radius: 24px;
+    width: 100%;
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 32px 34px;
+    position: relative;
+    box-shadow: 0 32px 80px rgba(11, 23, 54, 0.35);
+}
+
+#blog-reader-modal .prev-modal-close {
+    position: absolute;
+    top: 16px;
+    right: 18px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(11, 23, 54, 0.15);
+    background: var(--bg-cream);
+    color: var(--premium-navy);
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+}
