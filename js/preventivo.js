@@ -326,6 +326,11 @@
      * @returns {Promise<{ok: boolean, referenceId: string, data?: Object}>}
      */
     async function submitToCRM(payload) {
+        // Delega al layer centralizzato js/crm-config.js (punto unico di configurazione backend)
+        if (window.ENOS_CRM && typeof window.ENOS_CRM.submitQuote === 'function') {
+            return window.ENOS_CRM.submitQuote(payload);
+        }
+
         if (CRM_CONFIG.mockMode) {
             // Modalità demo/sviluppo locale: logga il payload JSON esatto in console
             console.info('[Enos Preventivatore -> CRM Payload Ready]', JSON.stringify(payload, null, 2));

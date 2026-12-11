@@ -5,16 +5,19 @@
    - Cache-First (con aggiornamento in background) per asset statici (CSS, JS, SVG, IMG)
    ========================================================================= */
 
-const CACHE_VERSION = 'enos-pwa-v1.0.7';
+const CACHE_VERSION = 'enos-pwa-v1.1.0';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 
 const PRECACHE_ASSETS = [
     './',
     './index.html',
+    './chi-siamo.html',
     './cte.html',
     './preventivo.html',
+    './contatti.html',
     './blog.html',
+    './privacy.html',
     './offline.html',
     './manifest.json',
     './components/header.html',
@@ -23,6 +26,7 @@ const PRECACHE_ASSETS = [
     './css/hero-animations.css',
     './css/cte.css',
     './css/preventivo.css',
+    './js/crm-config.js',
     './js/main.js',
     './js/hero-engine.js',
     './js/preventivo.js',

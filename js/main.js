@@ -199,6 +199,20 @@ function initAppInteractions() {
         item.classList.toggle('is-active', page === currentFile);
     });
 
+    // 1c. COLLEGAMENTO DINAMICO AREA CLIENTI SSO DA js/crm-config.js
+    if (window.ENOS_CRM && window.ENOS_CRM.config && window.ENOS_CRM.config.endpoints && window.ENOS_CRM.config.endpoints.clientAreaUrl) {
+        const clientUrl = window.ENOS_CRM.config.endpoints.clientAreaUrl;
+        if (clientUrl && clientUrl !== '#area-clienti') {
+            document.querySelectorAll('.area-clienti-link').forEach((el) => {
+                el.setAttribute('href', clientUrl);
+                if (clientUrl.startsWith('http')) {
+                    el.setAttribute('target', '_blank');
+                    el.setAttribute('rel', 'noopener noreferrer');
+                }
+            });
+        }
+    }
+
     // 2. LOGICA STICKY HEADER
     const header = document.querySelector('.main-header');
     const hero = document.querySelector('.hero-section');
@@ -457,8 +471,8 @@ function initContactPage() {
         });
     });
 
-    // Gestione Invio Form
-    contactForm.addEventListener('submit', (e) => {
+    // Gestione Invio Form (collegato al layer centralizzato window.ENOS_CRM)
+    contactForm.addEventListener('submit', async (e) => {
         e.preventDefault();
 
         const nome = document.getElementById('field-nome').value.trim();
@@ -468,9 +482,17 @@ function initContactPage() {
         const messaggio = document.getElementById('field-messaggio').value.trim();
         const privacy = document.getElementById('field-privacy').checked;
         const motivo = reasonInput ? reasonInput.value : 'Contatto';
+        const submitBtn = contactForm.querySelector('button[type="submit"]');
 
         if (!nome || !email || !telefono || !messaggio) {
             feedbackMsg.textContent = 'Compila tutti i campi obbligatori contrassegnati con asterisco (*).';
+            feedbackMsg.className = 'form-feedback-msg is-error';
+            return;
+        }
+
+        const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+        if (!emailOk) {
+            feedbackMsg.textContent = 'Inserisci un indirizzo email valido.';
             feedbackMsg.className = 'form-feedback-msg is-error';
             return;
         }
@@ -512,12 +534,37 @@ function initContactPage() {
             mailtoFallbackBtn.href = `mailto:bolletta@enosenergia.it?subject=${subject}&body=${body}`;
         }
 
-        if (successSummary) {
-            successSummary.innerHTML = `Grazie <strong>${nome}</strong>! La tua richiesta per <strong>${motivo}</strong> è stata registrata. Un consulente Enos Energia ti risponderà all'indirizzo <strong>${email}</strong> o al numero <strong>${telefono}</strong>.`;
-        }
+        const formData = new FormData(contactForm);
+        formData.set('source', 'web_contatti');
+        formData.set('timestamp', new Date().toISOString());
 
-        contactForm.hidden = true;
-        if (successState) successState.hidden = false;
+        const metaSummary = { motivo, nome, email, telefono, citta, extraDetails, messaggio };
+
+        if (submitBtn) submitBtn.disabled = true;
+        feedbackMsg.textContent = 'Invio richiesta in corso...';
+        feedbackMsg.className = 'form-feedback-msg';
+
+        try {
+            let refId = '';
+            if (window.ENOS_CRM && typeof window.ENOS_CRM.submitContact === 'function') {
+                const res = await window.ENOS_CRM.submitContact(formData, metaSummary);
+                refId = res && res.referenceId ? ` (Rif. <strong>${res.referenceId}</strong>)` : '';
+            }
+
+            if (successSummary) {
+                successSummary.innerHTML = `Grazie <strong>${nome}</strong>! La tua richiesta per <strong>${motivo}</strong> è stata registrata${refId}. Un consulente Enos Energia ti risponderà all'indirizzo <strong>${email}</strong> o al numero <strong>${telefono}</strong>.`;
+            }
+
+            feedbackMsg.textContent = '';
+            contactForm.hidden = true;
+            if (successState) successState.hidden = false;
+        } catch (err) {
+            console.error('[Enos Contatti] Errore invio CRM:', err);
+            feedbackMsg.textContent = 'Si è verificato un errore durante l\'invio. Riprova tra qualche istante o scrivici a bolletta@enosenergia.it.';
+            feedbackMsg.className = 'form-feedback-msg is-error';
+        } finally {
+            if (submitBtn) submitBtn.disabled = false;
+        }
     });
 
     if (resetFormBtn) {
